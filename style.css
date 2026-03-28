@@ -1,0 +1,500 @@
+/* ===========================
+   Reset & Variáveis
+   =========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #13131a;
+  --surface-2: #1c1c27;
+  --border: #2a2a3d;
+  --border-focus: #7c6af7;
+  --accent: #7c6af7;
+  --accent-glow: rgba(124, 106, 247, 0.25);
+  --accent-2: #f7b76a;
+  --text: #f0effe;
+  --text-muted: #8884a8;
+  --error: #f76a7c;
+  --error-bg: rgba(247, 106, 124, 0.08);
+  --success: #6af7b7;
+}
+
+/* ===========================
+   Base
+   =========================== */
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+}
+
+/* Orbs de fundo */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(124, 106, 247, 0.18) 0%, transparent 70%);
+  top: -100px;
+  left: -150px;
+  animation: orbDrift 12s ease-in-out infinite alternate;
+}
+body::after {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(247, 183, 106, 0.12) 0%, transparent 70%);
+  bottom: -80px;
+  right: -100px;
+  animation: orbDrift 10s ease-in-out infinite alternate-reverse;
+}
+
+/* ===========================
+   Card
+   =========================== */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 2.8rem 2.4rem;
+  box-shadow:
+    0 0 0 1px rgba(124, 106, 247, 0.05),
+    0 32px 80px rgba(0, 0, 0, 0.5),
+    0 8px 20px rgba(0, 0, 0, 0.3);
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Linha de destaque no topo */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+  border-radius: 0 0 4px 4px;
+  opacity: 0.7;
+}
+
+/* ===========================
+   Cabeçalho
+   =========================== */
+.card-header {
+  margin-bottom: 2.2rem;
+  animation: fadeUp 0.5s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(124, 106, 247, 0.3);
+  color: #c4bbff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+}
+
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+h1 span {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+/* ===========================
+   Grupos de campo
+   =========================== */
+.form-group {
+  margin-bottom: 1.3rem;
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.form-group:nth-child(1) { animation-delay: 0.2s; }
+.form-group:nth-child(2) { animation-delay: 0.28s; }
+.form-group:nth-child(3) { animation-delay: 0.36s; }
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 0.45rem;
+  transition: color 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.form-group:focus-within label {
+  color: #c4bbff;
+}
+
+/* ===========================
+   Input
+   =========================== */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.form-group:focus-within .input-wrap svg {
+  color: var(--accent);
+}
+
+input {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 0.78rem 1rem 0.78rem 2.6rem;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+}
+
+input::placeholder {
+  color: #4a4866;
+}
+
+input:focus {
+  border-color: var(--border-focus);
+  background: transparent;
+  box-shadow: 0 0 0 4px var(--accent-glow);
+}
+
+input.invalid {
+  border-color: var(--error);
+  background: var(--error-bg);
+  box-shadow: 0 0 0 4px rgba(247, 106, 124, 0.1);
+}
+
+input.valid {
+  border-color: rgba(106, 247, 183, 0.4);
+}
+
+/* ===========================
+   Toggle senha
+   =========================== */
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+  border-radius: 4px;
+}
+.toggle-pw:hover {
+  color: var(--accent);
+}
+
+/* ===========================
+   Check icon
+   =========================== */
+.check-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--success);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+.check-icon.show {
+  opacity: 1;
+}
+
+/* ===========================
+   Força da senha
+   =========================== */
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  height: 3px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.strength-bar.visible {
+  opacity: 1;
+}
+
+.strength-seg {
+  flex: 1;
+  background: var(--border);
+  border-radius: 4px;
+  transition: background 0.35s;
+}
+.strength-seg.active-weak   { background: var(--error); }
+.strength-seg.active-medium { background: var(--accent-2); }
+.strength-seg.active-strong { background: var(--success); }
+
+.strength-label {
+  font-size: 0.72rem;
+  margin-top: 4px;
+  color: var(--text-muted);
+  transition: color 0.3s;
+  min-height: 1em;
+}
+
+/* ===========================
+   Mensagem de erro
+   =========================== */
+.error-msg {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--error);
+  margin-top: 5px;
+  min-height: 1.1em;
+  transition: opacity 0.2s;
+}
+
+/* ===========================
+   Botão submit
+   =========================== */
+.btn-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, var(--accent) 0%, #5b4de0 100%);
+  color: #fff;
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 4px 20px rgba(124, 106, 247, 0.35);
+  animation: fadeUp 0.5s 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(124, 106, 247, 0.5);
+}
+.btn-submit:hover:not(:disabled)::after {
+  opacity: 1;
+}
+.btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Spinner dentro do botão */
+.btn-submit .spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.btn-submit.loading .spinner {
+  display: block;
+}
+
+/* ===========================
+   Divider & link de login
+   =========================== */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 1.6rem 0;
+  animation: fadeUp 0.5s 0.5s both;
+}
+
+.login-link {
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  animation: fadeUp 0.5s 0.54s both;
+}
+
+.login-link a {
+  color: #c4bbff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.login-link a:hover {
+  color: var(--accent);
+}
+
+/* ===========================
+   Overlay de sucesso
+   =========================== */
+.success-overlay {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem 0;
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.success-overlay.show {
+  display: flex;
+}
+
+.success-icon {
+  width: 64px;
+  height: 64px;
+  background: rgba(106, 247, 183, 0.1);
+  border: 2px solid rgba(106, 247, 183, 0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+  animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.success-overlay h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.success-overlay p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ===========================
+   Animações
+   =========================== */
+@keyframes orbDrift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 20px) scale(1.05); }
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes spin {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* ===========================
+   Responsivo
+   =========================== */
+@media (max-width: 480px) {
+  .card {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+  }
+  h1 {
+    font-size: 1.7rem;
+  }
+}
